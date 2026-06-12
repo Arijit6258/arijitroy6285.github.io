@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Arijit Roy - Software Engineer Portfolio">
+    <title>Arijit Roy - Software Engineer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        nav {
+            background: #2c3e50;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #3498db;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header/Hero */
+        header {
+            background: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .title {
+            font-size: 1.5rem;
+            color: #3498db;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .contact-info a {
+            color: #3498db;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-info a:hover {
+            color: #2980b9;
+            text-decoration: underline;
+        }
+
+        /* Social Links */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: #3498db;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            text-decoration: none;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #2980b9;
+            transform: translateY(-3px);
+        }
+
+        /* Section Styling */
+        section {
+            background: white;
+            margin-bottom: 2rem;
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            color: #2c3e50;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-category {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+
+        .skill-category h4 {
+            color: #3498db;
+            margin-bottom: 0.8rem;
+            font-size: 1.05rem;
+        }
+
+        .skill-category p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* Experience Section */
+        .experience-item {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .experience-item:last-child {
+            border-bottom: none;
+        }
+
+        .job-title {
+            font-size: 1.2rem;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+
+        .company {
+            color: #3498db;
+            font-size: 1.05rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .duration {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .experience-item ul {
+            margin-left: 2rem;
+            color: #555;
+        }
+
+        .experience-item li {
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+        }
+
+        /* Education Section */
+        .education-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .education-item:last-child {
+            border-bottom: none;
+        }
+
+        .degree {
+            font-size: 1.1rem;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+
+        .institution {
+            color: #3498db;
+            font-size: 0.95rem;
+        }
+
+        .details {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+        }
+
+        /* Achievements Section */
+        .achievements-list {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .achievements-list li {
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+            background: #f8f9fa;
+            border-left: 4px solid #3498db;
+            border-radius: 4px;
+        }
+
+        .achievements-list li strong {
+            color: #3498db;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .title {
+                font-size: 1.2rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 0 1rem;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            section {
+                padding: 1.5rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#achievements">Achievements</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Header -->
+    <header>
+        <h1>Arijit Roy</h1>
+        <p class="title">Software Engineer</p>
+        <div class="contact-info">
+            <span>📱 +91 9679392929</span>
+            <span>📧 <a href="mailto:royarijitwork@gmail.com">royarijitwork@gmail.com</a></span>
+        </div>
+        <div class="social-links">
+            <a href="https://github.com/Arijit6258" target="_blank" title="GitHub">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.6.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                </svg>
+            </a>
+            <a href="https://linkedin.com/in/arijit-roy-470a2018b" target="_blank" title="LinkedIn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/>
+                </svg>
+            </a>
+            <a href="https://leetcode.com/Arijit6258" target="_blank" title="LeetCode">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M16.102 17.93h-11.997v-5.961h11.997v5.961zM16.102 0H2.102C.9 0 0 .9 0 2.102v19.796C0 23.1.9 24 2.102 24h13.848c1.201 0 2.102-.9 2.102-2.102V2.102C18.204.9 17.303 0 16.102 0zm3.594 11.888h-1.042v3.282c0 .531.049.961.539.961.422 0 .649-.307.649-.961v-3.282h1.042v3.497c0 1.584-.689 2.376-2.145 2.376-1.328 0-2.073-.744-2.073-2.376v-3.497z"/>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- About Section -->
+        <section id="about">
+            <h2>About Me</h2>
+            <p>I am a passionate Full Stack Software Engineer with 3+ years of professional experience in building scalable backend systems and full-stack applications. My expertise lies in optimizing system performance, architecting solutions from scratch, and delivering high-impact features that drive business value.</p>
+            <p style="margin-top: 1rem;">Currently working at Qualcomm as a Full Stack Engineer, where I own end-to-end development of critical applications. Previously, I worked at Media.net optimizing backend performance and at Microsoft implementing innovative features for the Office Mobile app.</p>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <h2>Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>Programming Languages</h4>
+                    <p>Java, C++, C#</p>
+                </div>
+                <div class="skill-category">
+                    <h4>Frameworks & Technologies</h4>
+                    <p>Spring Boot, Selenium, Docker, ReactJs, .NET, GraphQL</p>
+                </div>
+                <div class="skill-category">
+                    <h4>Database & Querying</h4>
+                    <p>MSSQL, Apache Druid</p>
+                </div>
+                <div class="skill-category">
+                    <h4>CS Fundamentals</h4>
+                    <p>Data Structures, Algorithms, OOPs, SOLID Principles, Design Patterns</p>
+                </div>
+                <div class="skill-category">
+                    <h4>System Design</h4>
+                    <p>Low-level Design (LLD), High-level System Design (HLD)</p>
+                </div>
+                <div class="skill-category">
+                    <h4>Competitive Programming</h4>
+                    <p>LeetCode: 1200+ problems solved | Rating: 2190</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience">
+            <h2>Work Experience</h2>
+
+            <div class="experience-item">
+                <p class="job-title">Engineer (Full Stack)</p>
+                <p class="company">Qualcomm Hyderabad</p>
+                <p class="duration">Apr 2024 — Present</p>
+                <ul>
+                    <li><strong>Owned end-to-end development and operations</strong> of the application for a critical 2-month period as the sole engineer, independently handling user escalations, production bug fixes, feature development, and stakeholder communication with leadership, ensuring uninterrupted delivery and high reliability of the system.</li>
+                    <li><strong>Reduced 40% debugging time</strong> by designing and implementing a debug framework from scratch from an ambiguous requirement, with backend execution traces and an interactive JSON-based UI that enabled RF program managers to perform root-cause analysis independently, significantly reducing dependency on QARF developers.</li>
+                    <li><strong>Increased RF Card development efficiency by 30%</strong> by architecting a PRD Document workflow from scratch, independently defining the database schema, backend business logic, and UI to support complex RF workflows.</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <p class="job-title">Software Engineer (Backend)</p>
+                <p class="company">Media.net Bangalore</p>
+                <p class="duration">Jul 2022 — Mar 2024</p>
+                <ul>
+                    <li><strong>Optimized lookup refresh latency from 30 minutes to 600 milliseconds</strong> by implementing a high-performance, extensible lookup engine to replace Apache Druid lookups, using the Factory pattern to decouple data sources and adding full lookup history support previously unavailable.</li>
+                    <li><strong>Improved backend API throughput 40%</strong> (443ms → 260ms) by migrating the platform from a single persistent DB connection to connection pool, enabling efficient concurrency handling and significantly reducing latency under load.</li>
+                    <li><strong>Architected and implemented a production-grade dashboard scheduling service</strong> from scratch to deliver PDF reports to CXOs by orchestrating browser-based rendering in Docker using Selenium, generating PDFs, and distributing them via scheduled jobs, eliminating manual dashboard access and improving reporting reliability.</li>
+                    <li><strong>Implemented a robust time-series querying model</strong> to support global timezones and daylight-saving transitions, correctly handling duplicated and missing hours to guarantee data correctness and consistency across regions and ingestion pipelines.</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <p class="job-title">Software Engineer Intern (Android)</p>
+                <p class="company">Microsoft India (R&D), Hyderabad</p>
+                <p class="duration">May 2021 — Jul 2021 (Work From Home)</p>
+                <ul>
+                    <li><strong>Implemented end-to-end video search and search suggestions</strong> in the Android Office Mobile app by adding MP4 file search support to the search pipeline. It integrated an in-app stream player to allow users to play video files directly from search results, improving content discoverability and user experience.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education">
+            <h2>Education</h2>
+
+            <div class="education-item">
+                <p class="degree">Bachelor of Technology</p>
+                <p class="institution">National Institute of Technology, Rourkela</p>
+                <p class="details">Electrical Engineering | CGPA: 8.10 | Jul 2018 - May 2022</p>
+            </div>
+
+            <div class="education-item">
+                <p class="degree">Higher Secondary</p>
+                <p class="institution">Ramakrishna Mission Vivekananda Vidyamandir</p>
+                <p class="details">Percentage: 95.2% | Ranked 15th among 5 Lakh students in the state</p>
+            </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section id="achievements">
+            <h2>Achievements</h2>
+            <ul class="achievements-list">
+                <li><strong>Top 2% Globally in LeetCode</strong> - Consistently strong performance in competitive programming</li>
+                <li><strong>Global Rank: 259/18643</strong> - LeetCode Weekly Contest 283 (Top 1.39%)</li>
+                <li><strong>Global Rank: 137/17590</strong> - 74th LeetCode Biweekly Contest (Top 0.77%)</li>
+                <li><strong>1200+ Problems Solved</strong> - LeetCode | Highest Rating: 2190</li>
+            </ul>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2>Get In Touch</h2>
+            <p>Feel free to reach out to me for any opportunities or collaborations!</p>
+            <div class="contact-info" style="margin-top: 2rem;">
+                <div>
+                    <strong>Email:</strong> <a href="mailto:royarijitwork@gmail.com">royarijitwork@gmail.com</a>
+                </div>
+                <div>
+                    <strong>Phone:</strong> <a href="tel:+919679392929">+91 9679392929</a>
+                </div>
+                <div>
+                    <strong>LinkedIn:</strong> <a href="https://linkedin.com/in/arijit-roy-470a2018b" target="_blank">arijit-roy-470a2018b</a>
+                </div>
+                <div>
+                    <strong>GitHub:</strong> <a href="https://github.com/Arijit6258" target="_blank">Arijit6258</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Arijit Roy. All rights reserved.</p>
+        <p>Portfolio built with HTML & CSS</p>
+    </footer>
+</body>
+</html>
